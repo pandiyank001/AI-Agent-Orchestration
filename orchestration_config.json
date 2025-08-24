@@ -1,0 +1,52 @@
+{
+  "flows": [
+    {
+      "name": "document_processing_flow",
+      "description": "Extract, validate, and save document data",
+      "agents": [
+        {
+          "name": "document_extractor",
+          "type": "DocumentExtractionAgent",
+          "parameters": {
+            "fields_to_extract": ["name", "email", "phone", "address", "company"]
+          }
+        },
+        {
+          "name": "data_validator",
+          "type": "ValidationAgent",
+          "parameters": {
+            "validation_rules": {
+              "name": {
+                "required": true,
+                "type": "string"
+              },
+              "email": {
+                "required": true,
+                "type": "email"
+              },
+              "phone": {
+                "required": false,
+                "type": "string"
+              },
+              "address": {
+                "required": false,
+                "type": "string"
+              },
+              "company": {
+                "required": false,
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "name": "data_creator",
+          "type": "CreationAgent",
+          "parameters": {
+            "save_location": "user_database"
+          }
+        }
+      ]
+    }
+  ]
+}
